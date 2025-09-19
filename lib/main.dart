@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 void main() {
-  runApp(MyApp());
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -12,42 +12,44 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Buttons and Icons',
       theme: ThemeData(primarySwatch: Colors.blue),
-      home: Scaffold(
-        appBar: AppBar(
-          title: Text('Lenny Sapid'),
-          backgroundColor: const Color.fromARGB(255, 20, 112, 187),
-          child: (
-          Container(
-            margin: const EdgeInsets.all(16),
-            padding: const EdgeInsets.all(12), 
-            decoration: BoxDecoration(
-              color: Colors.blue,
-              borderRadius: BorderRadius.circular(12),
-            ),
-          actions: [
-            IconButton(
-              icon: Icon(Icons.warning),
-              tooltip: 'Umbrella',
-              onPressed: () {},
-              color: Colors.red,
-              iconSize: 36.0,
-            ),
-            IconButton(
-              icon: Icon(Icons.search),
-              tooltip: 'Search',
-              onPressed: () {},
-              color: Colors.green,
-              iconSize: 36.0,
-            ),
-            IconButton(
-              icon: Icon(Icons.notifications),
-              tooltip: 'Notifications',
-              onPressed: () {},
-              iconSize: 36.0,
-            ),
-          ],
-        ),
-         body: Column(
+      home: const HomePage(),
+    );
+  }
+}
+
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Lenny Sapid'),
+        backgroundColor: const Color.fromARGB(255, 20, 112, 187),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.warning),
+            tooltip: 'Umbrella',
+            onPressed: () {},
+            color: Colors.red,
+            iconSize: 36.0,
+          ),
+          IconButton(
+            icon: const Icon(Icons.search),
+            tooltip: 'Search',
+            onPressed: () {},
+            color: Colors.green,
+            iconSize: 36.0,
+          ),
+          IconButton(
+            icon: const Icon(Icons.notifications),
+            tooltip: 'Notifications',
+            onPressed: () {},
+            iconSize: 36.0,
+          ),
+        ],
+      ),
+      body: Column(
         children: [
           Expanded(
             flex: 3,
@@ -77,42 +79,43 @@ class MyApp extends StatelessWidget {
                     ),
                   ),
                 ),
-
-                 Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                Container(
-                  margin: EdgeInsets.all(21),
-                  padding: EdgeInsets.all(12),
-                  color: Colors.orange,
-                  child: Icon(Icons.star, color: Colors.white),
-                ),
-                Container(
-                  margin: EdgeInsets.all(20),
-                  padding: EdgeInsets.all(12),
-                  color: Colors.purple,
-                  child: Icon(Icons.favorite, color: Colors.white),
-                ),
               ],
             ),
-
-                
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-              child: Text(
-                'Lisodaa'
-                'Libog pa gyud',
-                style: TextStyle(fontSize: 16),
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              Container(
+                margin: const EdgeInsets.all(21),
+                padding: const EdgeInsets.all(12),
+                color: Colors.orange,
+                child: const Icon(Icons.star, color: Colors.white),
               ),
+              Container(
+                margin: const EdgeInsets.all(20),
+                padding: const EdgeInsets.all(12),
+                color: Colors.purple,
+                child: const Icon(Icons.favorite, color: Colors.white),
+              ),
+            ],
+          ),
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            child: Text(
+              'Lisodaa\nLibog pa gyud',
+              style: TextStyle(fontSize: 16),
+              textAlign: TextAlign.center,
             ),
-
-            Image.network(
-                    'https://upload.wikimedia.org/wikipedia/commons/7/74/A-Cat.jpg'
-            ),
-
-
-            bottomNavigationBar: BottomNavigationBar(
-        items: [
+          ),
+          Image.network(
+            'https://upload.wikimedia.org/wikipedia/commons/7/74/A-Cat.jpg',
+            height: 200,
+            fit: BoxFit.cover,
+          ),
+        ],
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+        items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.home),
             label: "Home",
@@ -123,8 +126,6 @@ class MyApp extends StatelessWidget {
           ),
         ],
       ),
-            ),
+    );
   }
 }
-
-
